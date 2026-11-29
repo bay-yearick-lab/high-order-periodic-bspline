@@ -239,7 +239,7 @@ def main() -> int:
                           label="one percent tolerance"))
     fig.legend(handles, [h.get_label() for h in handles], loc="upper center",
                bbox_to_anchor=(0.5, 1.02), ncol=3, frameon=False,
-               fontsize=11.6, handslcngth=1.7, columnspacing=1.1,
+               fontsize=11.6, handlelength=1.7, columnspacing=1.1,
                handletextpad=0.4)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)

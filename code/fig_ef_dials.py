@@ -220,7 +220,7 @@ def main() -> int:
                                                         "one-alias model"]
     ph.make_overhead_legend(fig, handles, labels, ncol=4, bbox=(0.5, 1.005),
                             rect=(0, 0, 1, 0.80), fontsize=BASE_FONT,
-                            handslcngth=2.0, columnspacing=1.2,
+                            handlelength=2.0, columnspacing=1.2,
                             handletextpad=0.45)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)

@@ -293,7 +293,7 @@ def _figure(records: list[SuperConvRecord], d2_records: list[dict]) -> None:
 
     handles, labels = ax1.get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.995),
-               ncol=4, frameon=False, fontsize=15.2, handslcngth=2.0,
+               ncol=4, frameon=False, fontsize=15.2, handlelength=2.0,
                columnspacing=1.2, handletextpad=0.5)
     fig.subplots_adjust(top=0.80, bottom=0.04, left=0.09, right=0.98)
     fig.savefig(pp.figure_path("fig_superconvergence.pdf"),

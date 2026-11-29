@@ -85,7 +85,7 @@ def card_tgv() -> None:
     ax.set_xticks([0, 1], ["$64^3$", "$128^3$"])
     ax.set_ylabel("relative RMS velocity error at $t^*$")
     ax.set_title("Dealiased Taylor-Green: 4.4x and 38-43x lower error", loc="left")
-    ax.legend(loc="upper right", fontsize=8.8, ncol=2, handslcngth=1.2, columnspacing=1.0)
+    ax.legend(loc="upper right", fontsize=8.8, ncol=2, handlelength=1.2, columnspacing=1.0)
     ax.grid(axis="x", visible=False)
     fig.tight_layout()
     fig.savefig(ASSETS / "card_tgv_accuracy.png", dpi=200)

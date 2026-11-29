@@ -1446,7 +1446,7 @@ def figure_two_dial(ladder: list[dict], named: dict, path: Path) -> None:
                       label="three pairs")]
     ph.make_overhead_legend(fig, handles, [h.get_label() for h in handles],
                             ncol=3, bbox=(0.5, 1.005), rect=(0, 0, 1, 0.86),
-                            fontsize=7.8, handslcngth=1.3, columnspacing=1.0,
+                            fontsize=7.8, handlelength=1.3, columnspacing=1.0,
                             handletextpad=0.4)
     fig.savefig(path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
@@ -1499,7 +1499,7 @@ def figure_error_curves(champion: dict, path: Path) -> None:
     handles, labels = axes[0].get_legend_handles_labels()
     legend = ph.make_overhead_legend(fig, handles, labels, ncol=5,
                                      bbox=(0.5, 1.005), rect=(0, 0, 1, 0.90),
-                                     fontsize=7.8, handslcngth=1.9,
+                                     fontsize=7.8, handlelength=1.9,
                                      columnspacing=1.1, handletextpad=0.4)
     for handle in legend.legend_handles:
         handle.set_linewidth(2.2)
@@ -1556,7 +1556,7 @@ def figure_conditioning_map(omega1: float, budgets: dict, path: Path) -> dict:
                           label="Theorem A5 two-term"))
     labels.append("Theorem A5 two-term")
     ph.make_overhead_legend(fig, handles, labels, ncol=4, bbox=(0.5, 1.005),
-                            rect=(0, 0, 1, 0.90), fontsize=7.8, handslcngth=1.8,
+                            rect=(0, 0, 1, 0.90), fontsize=7.8, handlelength=1.8,
                             columnspacing=1.1, handletextpad=0.4)
     fig.savefig(path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
@@ -1642,7 +1642,7 @@ def figure_band_dependence(data: dict, path: Path) -> None:
     ph.quiet_axis(ax)
     handles, labels = ax.get_legend_handles_labels()
     ph.make_overhead_legend(fig, handles, labels, ncol=2, bbox=(0.5, 1.005),
-                            rect=(0, 0, 1, 0.90), fontsize=8.0, handslcngth=1.8,
+                            rect=(0, 0, 1, 0.90), fontsize=8.0, handlelength=1.8,
                             columnspacing=1.2, handletextpad=0.4)
     fig.savefig(path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)

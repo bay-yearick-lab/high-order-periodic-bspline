@@ -658,7 +658,7 @@ def figure_equioscillation(records: dict, path: Path) -> None:
     handles, labels = axes[0].get_legend_handles_labels()
     ph.make_overhead_legend(fig, handles, labels, ncol=2, bbox=(0.5, 1.005),
                             rect=(0, 0, 1, 0.90), fontsize=7.8,
-                            handslcngth=1.9, columnspacing=1.1,
+                            handlelength=1.9, columnspacing=1.1,
                             handletextpad=0.4)
     fig.savefig(path, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)

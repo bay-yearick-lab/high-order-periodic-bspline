@@ -282,7 +282,7 @@ def main() -> int:
     legend = ph.make_overhead_legend(fig, handles, [h.get_label() for h in handles],
                                      ncol=4, bbox=(0.5, 1.005),
                                      rect=(0, 0, 1, 0.80), fontsize=10.0,
-                                     handslcngth=1.8, columnspacing=1.4,
+                                     handlelength=1.8, columnspacing=1.4,
                                      handletextpad=0.45)
     legend.set_title("scheme, with the symbol conditioning in parentheses")
     legend.get_title().set_fontsize(10.0)

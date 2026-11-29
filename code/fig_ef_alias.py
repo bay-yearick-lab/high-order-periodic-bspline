@@ -215,7 +215,7 @@ def main() -> int:
               "exact contact", "soft contact"]
     ph.make_overhead_legend(fig, handles, labels, ncol=5, bbox=(0.5, 1.005),
                             rect=(0, 0, 1, 0.88), fontsize=10.9,
-                            handslcngth=2.0, columnspacing=1.5,
+                            handlelength=2.0, columnspacing=1.5,
                             handletextpad=0.5)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)

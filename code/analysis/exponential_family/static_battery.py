@@ -78,7 +78,14 @@ one comma separated row per grid point.
 The reproduction mode checks this battery against the frozen receipts: every
 Gate 1 champion of results/exponential_family/gate1/champions.json to 1e-9 in
 relative deviation on every metric, and every reported member of
-results/exponential_family/gate7/dominance.json to 1e-6.
+results/exponential_family/gate7/dominance.json to 1e-6. Those tolerances hold
+on the machine that produced the receipts. The test suite also runs on arbitrary
+CI hardware, where a different BLAS and CPU change round-off-level quantities
+(error plateaus near 1e-15, group-velocity errors near 1e-9) in their leading
+digits and move fitted convergence orders (least-squares slopes whose finest
+points sit on the round-off floor) by up to about 5e-5 relative; it therefore
+compares with CROSS_PLATFORM_RTOL and the absolute floor CROSS_PLATFORM_ATOL,
+and fitted orders (keys ending in _fitted) with CROSS_PLATFORM_FIT_RTOL.
 """
 
 from __future__ import annotations
@@ -138,6 +145,10 @@ GATE7 = ROOT / "results" / "exponential_family" / "gate7" / "dominance.json"
 GATE1_RTOL = 1e-9
 GATE7_RTOL = 1e-6
 CHECK_ATOL = 1e-12
+# Cross-platform reproduction (test suite on CI hardware): see the module docstring.
+CROSS_PLATFORM_RTOL = 1e-5
+CROSS_PLATFORM_ATOL = 1e-10
+CROSS_PLATFORM_FIT_RTOL = 1e-3   # a fitted order of 4 to within +/-0.004
 
 CSV_COLUMNS = ("label", "backend", "m", "r", "n", "p", "parameters", "feasible",
                "reason", "cond", "cond_N64", "cond_N127", "cond_N128",
@@ -847,8 +858,15 @@ def run_sweep(grid: dict, csv_path: Path, options: dict, processes: int) -> dict
 # ---------------------------------------------------------------------------
 
 def _compare_floats(stored: dict, fresh: dict, rtol: float,
-                    atol: float = CHECK_ATOL) -> dict:
-    """Return the worst relative deviation over the float keys of two rows."""
+                    atol: float = CHECK_ATOL, abs_floor: float = 0.0,
+                    fitted_rtol: float | None = None) -> dict:
+    """Return the worst relative deviation over the float keys of two rows.
+
+    A key fails when its relative deviation exceeds rtol and its absolute
+    deviation also exceeds abs_floor; the default abs_floor of zero keeps the
+    purely relative test used against the frozen receipts. When fitted_rtol is
+    given it replaces rtol for keys ending in _fitted (fitted convergence orders).
+    """
     worst, key_worst, compared, failures = 0.0, None, 0, []
     for key, value in stored.items():
         if not isinstance(value, (int, float)) or isinstance(value, bool):
@@ -861,7 +879,8 @@ def _compare_floats(stored: dict, fresh: dict, rtol: float,
         deviation = abs(float(value) - float(other)) / scale
         if deviation > worst:
             worst, key_worst = deviation, key
-        if deviation > rtol:
+        limit = fitted_rtol if (fitted_rtol is not None and key.endswith("_fitted")) else rtol
+        if deviation > limit and abs(float(value) - float(other)) > abs_floor:
             failures.append({"key": key, "stored": float(value),
                              "fresh": float(other), "relative": deviation})
     return {"compared": compared, "worst": worst, "worst_key": key_worst,

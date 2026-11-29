@@ -221,7 +221,7 @@ def main() -> int:
     handles, labels = ax_curve.get_legend_handles_labels()
     legend = ph.make_overhead_legend(fig, handles, labels, ncol=3,
                                      bbox=(0.5, 1.005), rect=(0, 0, 1, 0.78),
-                                     fontsize=12.2, handslcngth=1.5,
+                                     fontsize=12.2, handlelength=1.5,
                                      columnspacing=0.9, handletextpad=0.35)
     for handle in legend.legend_handles:
         handle.set_linewidth(2.2)

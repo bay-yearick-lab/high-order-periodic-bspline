@@ -217,7 +217,7 @@ def main() -> int:
     labels = [r"$|T_0-1|$", r"$|T_1-1|$", r"$|T_2-1|$", "nodal tap"]
     ph.make_overhead_legend(fig, handles, labels, ncol=4, bbox=(0.5, 1.005),
                             rect=(0, 0, 1, 0.91), fontsize=BASE_FONT,
-                            handslcngth=2.0, columnspacing=1.4,
+                            handlelength=2.0, columnspacing=1.4,
                             handletextpad=0.45)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)

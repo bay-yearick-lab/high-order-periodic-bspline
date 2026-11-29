@@ -1438,7 +1438,7 @@ def plot_dispersion_landscape(w: np.ndarray, curves: dict[str, np.ndarray]) -> N
         framealpha=0.94,
         fontsize=9.2,
         columnspacing=1.1,
-        handslcngth=2.4,
+        handlelength=2.4,
     )
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.86))
     out = FIGDIR / "fig_dispersion.pdf"
@@ -1473,7 +1473,7 @@ def plot_second_derivative_dispersion_landscape(
             framealpha=0.92,
             fontsize=7.7,
             columnspacing=0.85,
-            handslcngth=2.4,
+            handlelength=2.4,
         )
 
     for ax in axes[2:]:

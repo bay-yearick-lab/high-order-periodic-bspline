@@ -182,7 +182,7 @@ def draw(key: str, base: dict, wide: dict, named: dict) -> Path:
     ]
     ph.make_overhead_legend(fig, handles, [h.get_label() for h in handles],
                             ncol=3, bbox=(0.5, 1.005), rect=(0, 0, 1, 0.85),
-                            fontsize=10.6, handslcngth=1.6, columnspacing=1.2,
+                            fontsize=10.6, handlelength=1.6, columnspacing=1.2,
                             handletextpad=0.4)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)

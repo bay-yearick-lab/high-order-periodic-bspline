@@ -782,7 +782,7 @@ def figure_offgrid_turbulence() -> None:
     labels = [handle.get_label() for handle in handles]
     make_overhead_legend(fig, handles, labels, ncol=3,
                          bbox=(0.5, 0.995), rect=(0, 0, 1, 0.82),
-                         fontsize=15.2, handslcngth=2.0,
+                         fontsize=15.2, handlelength=2.0,
                          columnspacing=1.0, handletextpad=0.4)
     fig.savefig(FIGDIR / "fig_offgrid_turbulence.pdf", bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
