@@ -243,7 +243,7 @@ def main() -> int:
               "soft contact"]
     ph.make_overhead_legend(fig, handles, labels, ncol=4, bbox=(0.5, 1.005),
                             rect=(0, 0, 1, 0.87), fontsize=BASE_FONT,
-                            handslcngth=2.0, columnspacing=1.3,
+                            handlelength=2.0, columnspacing=1.3,
                             handletextpad=0.45)
     fig.text(0.5, -0.035,
              r"$\kappa_1(\theta)=\sum_k(\theta+2\pi k)\,w_k(\theta)$",

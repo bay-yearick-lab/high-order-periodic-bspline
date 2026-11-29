@@ -190,7 +190,7 @@ def main() -> int:
     ax_shell.grid(axis="y", color="0.92", lw=0.5)
     ph.quiet_axis(ax_shell)
     ax_shell.legend(loc="lower right", frameon=False, fontsize=11.4,
-                    handslcngth=1.8, borderaxespad=0.4)
+                    handlelength=1.8, borderaxespad=0.4)
     ax_shell.text(0.015, 0.985, "(b)", transform=ax_shell.transAxes, ha="left",
                   va="top", fontsize=11.4, color=ph.CLASSY_ACCENT)
 
@@ -206,7 +206,7 @@ def main() -> int:
     ]
     ph.make_overhead_legend(fig, handles, [h.get_label() for h in handles],
                             ncol=4, bbox=(0.5, 1.005), rect=(0, 0, 1, 0.90),
-                            fontsize=11.4, handslcngth=1.2, columnspacing=1.3,
+                            fontsize=11.4, handlelength=1.2, columnspacing=1.3,
                             handletextpad=0.4)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)

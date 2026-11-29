@@ -167,7 +167,7 @@ def main() -> int:
     labels = ["alternation point", r"$\pm\max|e_1|$"]
     ph.make_overhead_legend(fig, handles, labels, ncol=2, bbox=(0.5, 1.005),
                             rect=(0, 0, 1, 0.89), fontsize=BASE_FONT,
-                            handslcngth=2.0, columnspacing=1.6,
+                            handlelength=2.0, columnspacing=1.6,
                             handletextpad=0.5)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)

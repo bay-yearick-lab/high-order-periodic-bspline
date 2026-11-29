@@ -165,7 +165,7 @@ def main() -> int:
     handles, labels = axes[0].get_legend_handles_labels()
     ph.make_overhead_legend(fig, handles, labels, ncol=3, bbox=(0.5, 1.005),
                             rect=(0, 0, 1, 0.84), fontsize=10.9,
-                            handslcngth=1.7, columnspacing=1.2,
+                            handlelength=1.7, columnspacing=1.2,
                             handletextpad=0.4)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)

@@ -214,7 +214,7 @@ def make_overhead_legend(
     bbox: tuple[float, float] = (0.5, 0.985),
     rect: tuple[float, float, float, float] = (0.0, 0.0, 1.0, 0.92),
     fontsize: float = 9.0,
-    handslcngth: float = 2.6,
+    handlelength: float = 2.6,
     columnspacing: float = 1.6,
     handletextpad: float = 0.7,
 ):
@@ -235,7 +235,7 @@ def make_overhead_legend(
         ncol=ncol,
         frameon=False,
         fontsize=fontsize,
-        handslcngth=handslcngth,
+        handlelength=handlelength,
         columnspacing=columnspacing,
         handletextpad=handletextpad,
     )

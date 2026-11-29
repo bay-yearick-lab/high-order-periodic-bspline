@@ -846,7 +846,7 @@ def make_figure(amendment_curves, well_realized, scaled_realized) -> None:
         handles, tags = axes[0].get_legend_handles_labels()
         fig.legend(handles, tags, loc="upper center",
                    bbox_to_anchor=(0.5, bottom_edge - 0.036), ncol=4,
-                   fontsize=7.5, frameon=False, handslcngth=1.8,
+                   fontsize=7.5, frameon=False, handlelength=1.8,
                    columnspacing=1.4)
 
     panel_row(1, well_realized, GRIDS, WELL_PANEL_ROUTES,

@@ -193,7 +193,7 @@ def main() -> int:
     handles, labels = ax_run.get_legend_handles_labels()
     legend = ph.make_overhead_legend(fig, handles, labels, ncol=6,
                                      bbox=(0.5, 1.005), rect=(0, 0, 1, 0.86),
-                                     fontsize=12.5, handslcngth=1.7,
+                                     fontsize=12.5, handlelength=1.7,
                                      columnspacing=1.1, handletextpad=0.4)
     for handle in legend.legend_handles:
         handle.set_linewidth(2.2)
