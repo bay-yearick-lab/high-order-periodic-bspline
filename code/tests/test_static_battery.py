@@ -258,7 +258,8 @@ class Gate1ReproductionTests(unittest.TestCase):
         row.update(result["conditioning"])
         row.update(result["stencil"])
         report = sb._compare_floats(case["metrics"], row, sb.CROSS_PLATFORM_RTOL,
-                                     abs_floor=sb.CROSS_PLATFORM_ATOL)
+                                     abs_floor=sb.CROSS_PLATFORM_ATOL,
+                                     fitted_rtol=sb.CROSS_PLATFORM_FIT_RTOL)
         self.assertGreater(report["compared"], 50)
         self.assertTrue(report["ok"], report["failures"][:3])
 
@@ -275,12 +276,14 @@ class Gate7ReproductionTests(unittest.TestCase):
         row.update(result["conditioning"])
         row.update(result["stencil"])
         report = sb._compare_floats(case["metrics"], row, sb.CROSS_PLATFORM_RTOL,
-                                     abs_floor=sb.CROSS_PLATFORM_ATOL)
+                                     abs_floor=sb.CROSS_PLATFORM_ATOL,
+                                     fitted_rtol=sb.CROSS_PLATFORM_FIT_RTOL)
         self.assertGreater(report["compared"], 50)
         self.assertTrue(report["ok"], report["failures"][:3])
         positivity = sb._compare_floats(case["positivity"], result["positivity"],
                                         sb.CROSS_PLATFORM_RTOL,
-                                        abs_floor=sb.CROSS_PLATFORM_ATOL)
+                                        abs_floor=sb.CROSS_PLATFORM_ATOL,
+                                     fitted_rtol=sb.CROSS_PLATFORM_FIT_RTOL)
         self.assertTrue(positivity["ok"], positivity["failures"][:3])
 
 
